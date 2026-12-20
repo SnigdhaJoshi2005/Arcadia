@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --color-arcade-bg: #0b1020;
+  --color-arcade-panel: #141b34;
+  --color-arcade-accent: #7c5cff;
+  --color-arcade-cyan: #22d3ee;
+}

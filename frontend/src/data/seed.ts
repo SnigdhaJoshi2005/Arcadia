@@ -1,0 +1,58 @@
+import type { Game } from '../types'
+
+export const seedGames: Game[] = [
+  {
+    id: 'breakout',
+    title: 'Breakout',
+    description: 'Classic brick-breaking action with a modern arcade glow.',
+    category: 'Arcade',
+    thumbnail: '',
+    active: true,
+    featured: true,
+  },
+  {
+    id: 'snake',
+    title: 'Snake',
+    description: 'Grow longer and avoid the walls in this timeless puzzle game.',
+    category: 'Puzzle',
+    thumbnail: '',
+    active: false,
+    comingSoon: true,
+  },
+  {
+    id: 'space-invaders',
+    title: 'Space Invaders',
+    description: 'Defend Earth from descending alien waves.',
+    category: 'Shooter',
+    thumbnail: '',
+    active: false,
+    comingSoon: true,
+  },
+  {
+    id: 'flappy-style',
+    title: 'Flappy Flight',
+    description: 'Navigate a tiny flyer through narrow gaps.',
+    category: 'Arcade',
+    thumbnail: '',
+    active: false,
+    comingSoon: true,
+  },
+  {
+    id: 'platformer',
+    title: 'Pixel Runner',
+    description: 'Jump, collect, and reach the end of each level.',
+    category: 'Platformer',
+    thumbnail: '',
+    active: false,
+    comingSoon: true,
+  },
+  {
+    id: 'tic-tac-toe',
+    title: 'Tic-Tac-Toe',
+    description: 'A quick strategy duel on a three-by-three grid.',
+    category: 'Puzzle',
+    thumbnail: '',
+    active: false,
+    comingSoon: true,
+  },
+]
