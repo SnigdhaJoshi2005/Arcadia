@@ -1,7 +1,5 @@
 import Phaser from 'phaser'
-
-export const GAME_WIDTH = 800
-export const GAME_HEIGHT = 600
+import { GAME_HEIGHT, GAME_WIDTH } from './constants'
 
 export const gameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,

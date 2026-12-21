@@ -8,5 +8,6 @@ export class Brick extends Phaser.GameObjects.Rectangle {
     scene.physics.add.existing(this)
     const body = this.body as Phaser.Physics.Arcade.Body
     body.setImmovable(true)
+    body.setAllowGravity(false)
   }
 }

@@ -1,3 +1,5 @@
+export const GAME_WIDTH = 800
+export const GAME_HEIGHT = 600
 export const PADDLE_WIDTH = 120
 export const PADDLE_HEIGHT = 16
 export const BALL_RADIUS = 10
@@ -5,3 +7,7 @@ export const BRICK_WIDTH = 70
 export const BRICK_HEIGHT = 24
 export const POINTS_PER_BRICK = 10
 export const STARTING_LIVES = 3
+export const BALL_SPEED = 280
+export const PADDLE_SPEED = 420
+export const PADDLE_Y = GAME_HEIGHT - 48
+export const BALL_START_Y = PADDLE_Y - PADDLE_HEIGHT / 2 - BALL_RADIUS - 4
