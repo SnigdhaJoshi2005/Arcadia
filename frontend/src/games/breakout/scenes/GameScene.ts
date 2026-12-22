@@ -59,6 +59,8 @@ export class GameScene extends Phaser.Scene {
     this.isBallInPlay = false
     this.isFinished = false
 
+    this.physics.world.setBoundsCollision(true, true, true, false)
+
     this.paddle = new Paddle(this, GAME_WIDTH / 2, PADDLE_Y)
     this.ball = new Ball(this, GAME_WIDTH / 2, BALL_START_Y)
     this.bricks = createBrickGrid(this)

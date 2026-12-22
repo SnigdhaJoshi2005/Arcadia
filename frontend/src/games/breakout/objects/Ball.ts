@@ -10,7 +10,6 @@ export class Ball extends Phaser.GameObjects.Arc {
     const body = this.body as Phaser.Physics.Arcade.Body
     body.setCircle(BALL_RADIUS)
     body.setCollideWorldBounds(true)
-    body.checkCollision.down = false
     body.setBounce(1)
   }
 
