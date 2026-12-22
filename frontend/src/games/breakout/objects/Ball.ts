@@ -4,7 +4,7 @@ import { bounceAngle } from '../logic'
 
 export class Ball extends Phaser.GameObjects.Arc {
   constructor(scene: Phaser.Scene, x: number, y: number) {
-    super(scene, x, y, BALL_RADIUS, 0x22d3ee)
+    super(scene, x, y, BALL_RADIUS, 0, 360, false, 0x22d3ee)
     scene.add.existing(this)
     scene.physics.add.existing(this)
     const body = this.body as Phaser.Physics.Arcade.Body
