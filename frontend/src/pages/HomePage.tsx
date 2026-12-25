@@ -1,10 +1,19 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GameGrid } from '../components/games/GameGrid'
 import { PagePlaceholder } from '../components/ui/PagePlaceholder'
-import { seedGames } from '../data/seed'
+import { gamesService } from '../services/games.service'
+import type { Game } from '../types'
 
 export function HomePage() {
-  const featured = seedGames.filter((game) => game.featured)
+  const [featured, setFeatured] = useState<Game[]>([])
+
+  useEffect(() => {
+    gamesService
+      .list()
+      .then((games) => setFeatured(games.filter((game) => game.featured)))
+      .catch(() => setFeatured([]))
+  }, [])
 
   return (
     <PagePlaceholder

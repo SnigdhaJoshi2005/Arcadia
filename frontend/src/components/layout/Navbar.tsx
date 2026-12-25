@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -7,7 +7,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export function Navbar() {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-arcade-bg/90 backdrop-blur">
@@ -26,9 +27,21 @@ export function Navbar() {
             Leaderboard
           </NavLink>
           {user ? (
-            <NavLink to="/profile" className={linkClass}>
-              {user.username}
-            </NavLink>
+            <>
+              <NavLink to="/profile" className={linkClass}>
+                {user.username}
+              </NavLink>
+              <button
+                type="button"
+                className={linkClass({ isActive: false })}
+                onClick={() => {
+                  logout()
+                  navigate('/')
+                }}
+              >
+                Logout
+              </button>
+            </>
           ) : (
             <NavLink to="/login" className={linkClass}>
               Login

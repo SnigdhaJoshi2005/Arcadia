@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
+import { ProtectedRoute } from '../components/auth/ProtectedRoute'
 import { Layout } from '../components/layout/Layout'
 import { AdminPage } from '../pages/AdminPage'
 import { GamesPage } from '../pages/GamesPage'
@@ -32,8 +33,8 @@ export const router = createBrowserRouter([
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'leaderboard', element: <LeaderboardPage /> },
-      { path: 'profile', element: <ProfilePage /> },
-      { path: 'admin', element: <AdminPage /> },
+      { path: 'profile', element: <ProtectedRoute><ProfilePage /></ProtectedRoute> },
+      { path: 'admin', element: <ProtectedRoute><AdminPage /></ProtectedRoute> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

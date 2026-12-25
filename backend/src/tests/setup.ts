@@ -1,2 +1,8 @@
+import dotenv from 'dotenv'
+
+dotenv.config()
+
 process.env.JWT_SECRET = 'test-secret'
-process.env.MONGO_URI = 'mongodb://127.0.0.1:27017/arcadia-test'
+if (process.env.MONGO_URI) {
+  process.env.MONGO_URI = process.env.MONGO_URI.replace(/\/[^/?]+(\?|$)/, '/arcadia-test$1')
+}
