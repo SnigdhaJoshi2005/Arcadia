@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { prefetchGamePlayerPage } from '../app/prefetch'
 import { GameGrid } from '../components/games/GameGrid'
 import { PagePlaceholder } from '../components/ui/PagePlaceholder'
 import { gamesService } from '../services/games.service'
@@ -13,6 +14,13 @@ export function HomePage() {
       .list()
       .then((games) => setFeatured(games.filter((game) => game.featured)))
       .catch(() => setFeatured([]))
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(prefetchGamePlayerPage, { timeout: 2000 })
+      return () => window.cancelIdleCallback(idleId)
+    }
+    const timerId = window.setTimeout(prefetchGamePlayerPage, 300)
+    return () => window.clearTimeout(timerId)
   }, [])
 
   return (
@@ -27,6 +35,8 @@ export function HomePage() {
         </p>
         <Link
           to="/games/breakout"
+          onMouseEnter={prefetchGamePlayerPage}
+          onFocus={prefetchGamePlayerPage}
           className="mt-6 inline-flex rounded-lg bg-arcade-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500"
         >
           Play Breakout

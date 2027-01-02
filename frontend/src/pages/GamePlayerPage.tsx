@@ -40,18 +40,22 @@ export function GamePlayerPage() {
   }
 
   return (
-    <PagePlaceholder title={game.title} description={game.description}>
+    <section className="space-y-4">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{game.title}</h1>
+        <p className="text-sm text-slate-400">{game.description}</p>
+      </header>
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
-        <Card className="min-h-96 overflow-hidden">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-arcade-panel shadow-xl shadow-black/20">
           {factory ? (
-            <div ref={canvasRef} className="h-full min-h-96 w-full" />
+            <div ref={canvasRef} className="aspect-[4/3] w-full" />
           ) : (
-            <div className="flex h-full min-h-96 flex-col items-center justify-center text-center">
+            <div className="flex aspect-[4/3] w-full flex-col items-center justify-center text-center">
               <div className="text-4xl font-black text-white/20">{game.title.slice(0, 1)}</div>
               <p className="mt-3 text-sm text-slate-400">This game is coming soon.</p>
             </div>
           )}
-        </Card>
+        </div>
         <Card className="space-y-4">
           <Badge tone={game.comingSoon ? 'muted' : 'success'}>{game.comingSoon ? 'Coming soon' : 'Ready'}</Badge>
           <h2 className="text-lg font-semibold">Score panel</h2>
@@ -72,6 +76,6 @@ export function GamePlayerPage() {
           )}
         </Card>
       </div>
-    </PagePlaceholder>
+    </section>
   )
 }

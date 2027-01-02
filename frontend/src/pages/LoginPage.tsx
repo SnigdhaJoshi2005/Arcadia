@@ -5,6 +5,7 @@ import { Card } from '../components/ui/Card'
 import { Input } from '../components/ui/Input'
 import { PagePlaceholder } from '../components/ui/PagePlaceholder'
 import { useAuth } from '../context/AuthContext'
+import { getApiErrorMessage } from '../services/api'
 import { authService } from '../services/auth.service'
 
 export function LoginPage() {
@@ -25,8 +26,8 @@ export function LoginPage() {
       })
       login(result.user, result.token)
       navigate('/')
-    } catch {
-      setError('Invalid email or password.')
+    } catch (error: unknown) {
+      setError(getApiErrorMessage(error, 'Invalid email or password.'))
     } finally {
       setSubmitting(false)
     }

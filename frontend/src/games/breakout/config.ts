@@ -6,6 +6,10 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   backgroundColor: '#0b1020',
+  render: {
+    antialias: false,
+    powerPreference: 'high-performance',
+  },
   physics: {
     default: 'arcade',
     arcade: {

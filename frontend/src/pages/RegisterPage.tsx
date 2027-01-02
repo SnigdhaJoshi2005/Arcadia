@@ -5,6 +5,7 @@ import { Card } from '../components/ui/Card'
 import { Input } from '../components/ui/Input'
 import { PagePlaceholder } from '../components/ui/PagePlaceholder'
 import { useAuth } from '../context/AuthContext'
+import { getApiErrorMessage } from '../services/api'
 import { authService } from '../services/auth.service'
 
 export function RegisterPage() {
@@ -26,8 +27,8 @@ export function RegisterPage() {
       })
       login(result.user, result.token)
       navigate('/')
-    } catch {
-      setError('Could not create account. The email or username may already be in use.')
+    } catch (error: unknown) {
+      setError(getApiErrorMessage(error, 'Could not create account. Please try again.'))
     } finally {
       setSubmitting(false)
     }
