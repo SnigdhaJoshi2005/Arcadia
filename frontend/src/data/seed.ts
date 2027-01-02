@@ -16,8 +16,9 @@ export const seedGames: Game[] = [
     description: 'Grow longer and avoid the walls in this timeless puzzle game.',
     category: 'Puzzle',
     thumbnail: '',
-    active: false,
-    comingSoon: true,
+    active: true,
+    featured: true,
+    comingSoon: false,
   },
   {
     id: 'space-invaders',

@@ -22,7 +22,7 @@ export const gameRegistry: Record<string, RegistryEntry> = {
     category: 'Puzzle',
     description: 'Grow longer and avoid the walls in this timeless puzzle game.',
     thumbnail: '',
-    comingSoon: true,
+    comingSoon: false,
   },
 }
 

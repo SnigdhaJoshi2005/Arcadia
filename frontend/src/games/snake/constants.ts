@@ -1,0 +1,10 @@
+export const GAME_WIDTH = 800
+export const GAME_HEIGHT = 600
+export const HUD_HEIGHT = 40
+export const BOARD_TOP = HUD_HEIGHT
+export const CELL_SIZE = 20
+export const GRID_COLUMNS = GAME_WIDTH / CELL_SIZE
+export const GRID_ROWS = (GAME_HEIGHT - BOARD_TOP) / CELL_SIZE
+export const TICK_MS = 120
+export const POINTS_PER_FOOD = 10
+export const STARTING_LENGTH = 3

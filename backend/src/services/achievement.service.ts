@@ -2,6 +2,7 @@ import { AchievementModel } from '../models/Achievement.model'
 import { UserModel } from '../models/User.model'
 
 const BRICK_MASTER_SCORE = 450
+const SNAKE_CHARMER_SCORE = 200
 
 export const achievementService = {
   async evaluate(userId: string, gameId: string, score: number): Promise<void> {
@@ -21,6 +22,11 @@ export const achievementService = {
     const brickMaster = await AchievementModel.findOne({ name: 'Brick Master' })
     if (brickMaster && gameId === 'breakout' && score >= BRICK_MASTER_SCORE && !owned.has(String(brickMaster._id))) {
       awards.push(brickMaster._id)
+    }
+
+    const snakeCharmer = await AchievementModel.findOne({ name: 'Snake Charmer' })
+    if (snakeCharmer && gameId === 'snake' && score >= SNAKE_CHARMER_SCORE && !owned.has(String(snakeCharmer._id))) {
+      awards.push(snakeCharmer._id)
     }
 
     if (awards.length > 0) {

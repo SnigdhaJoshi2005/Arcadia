@@ -21,9 +21,9 @@ const games = [
     description: 'Grow longer and avoid the walls in this timeless puzzle game.',
     category: 'Puzzle',
     thumbnail: '',
-    active: false,
-    featured: false,
-    comingSoon: true,
+    active: true,
+    featured: true,
+    comingSoon: false,
   },
   {
     _id: 'space-invaders',
@@ -77,6 +77,11 @@ const achievements = [
     name: 'Brick Master',
     description: 'Clear a full Breakout level.',
     icon: 'grid',
+  },
+  {
+    name: 'Snake Charmer',
+    description: 'Score 200 points in Snake.',
+    icon: 'snake',
   },
 ]
 
